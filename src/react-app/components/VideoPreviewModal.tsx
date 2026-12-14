@@ -50,8 +50,9 @@ export default function VideoPreviewModal({ project, origin, onClose }: VideoPre
     ? {
         top: '50%',
         left: '50%',
-        width: 'min(92vw, 920px)',
-        height: 'min(82vh, 560px)',
+        // player em proporção 16:9 (sem cortar nem reduzir): ocupa o máximo que a tela permitir
+        width: 'min(94vw, calc((90vh - 3.4rem) * 1.7778), 1500px)',
+        height: 'calc(min(94vw, calc((90vh - 3.4rem) * 1.7778), 1500px) * 0.5625 + 3.4rem + 4px)',
         borderRadius: '1.25rem',
         transform: 'translate(-50%, -50%)',
       }
@@ -76,7 +77,7 @@ export default function VideoPreviewModal({ project, origin, onClose }: VideoPre
       {/* "Bolha" que nasce no ponto do clique e vira o container do player */}
       <div
         style={boxStyle}
-        className="fixed overflow-hidden shadow-2xl shadow-black/50 bg-gradient-to-br from-primary-purple via-primary-purple via-35% to-primary-blue transition-all duration-500 ease-[cubic-bezier(0.19,1,0.22,1)]"
+        className="fixed overflow-hidden shadow-2xl shadow-black/50 bg-gradient-to-br from-primary-purple via-primary-purple via-35% to-[#c8ff00] transition-all duration-500 ease-[cubic-bezier(0.19,1,0.22,1)]"
       >
         {showContent && !closing && (
           <div className="absolute inset-[2px] rounded-[1.1rem] bg-ink-950 flex flex-col overflow-hidden animate-fade-in">
